@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<h2 class="mb-4">Confirmar compra</h2>
+
+<div class="alert alert-warning">
+  <strong>Nota:</strong> La compra de billetes es solo una simulacion. No se genera ningun cargo real.
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5>Resumen del itinerario</h5>
+    <ul class="list-group mb-3">
+      <% vuelos.forEach(v => { %>
+        <li class="list-group-item">
+          <strong><%= v.aerolinea %></strong> — <%= v.origen %> &rarr; <%= v.destino %>
+          (<%= v.fecha %>, <%= v.horaSalida %>) — $<%= v.tarifa.toLocaleString('es-CO') %>
+        </li>
+      <% }) %>
+    </ul>
+    <p class="fs-5"><strong>Total a pagar (simulado): $<%= total.toLocaleString('es-CO') %> COP</strong></p>
+  </div>
+</div>
+
+<form action="/compra/<%= reserva.id %>" method="POST" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Numero de tarjeta de credito (simulado)</label>
+    <input type="text" name="tarjeta" class="form-control" maxlength="16"
+           value="<%= user.tarjeta || '' %>" placeholder="Ej: 4111111111111111" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Entrega de billetes</label>
+    <select name="entrega" class="form-select">
+      <option value="cliente">Enviar al cliente (simulado)</option>
+      <option value="aeropuerto">Recoger en mostrador del aeropuerto</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-success btn-lg">Confirmar compra</button>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

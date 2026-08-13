@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<h2 class="mb-4">Detalle de reserva</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p><strong>Estado:</strong> <span class="badge bg-warning"><%= reserva.estado %></span></p>
+    <p><strong>Pasajeros:</strong> <%= reserva.pasajeros %></p>
+    <p><strong>Fecha de reserva:</strong> <%= new Date(reserva.fecha).toLocaleString('es-CO') %></p>
+
+    <h5 class="mt-4">Itinerario</h5>
+    <ul class="list-group mb-3">
+      <% vuelos.forEach(v => { %>
+        <li class="list-group-item">
+          <% if (v) { %>
+            <strong><%= v.aerolinea %></strong> — <%= v.origen %> &rarr; <%= v.destino %><br>
+            <%= v.fecha %> | Sale: <%= v.horaSalida %> | Llega: <%= v.horaLlegada %> | $<%= v.tarifa.toLocaleString('es-CO') %>
+          <% } else { %>
+            Vuelo no disponible
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+
+    <p class="fs-5"><strong>Total: $<%= total.toLocaleString('es-CO') %> COP</strong></p>
+
+    <% if (reserva.estado === 'Reservado') { %>
+      <a href="/compra/<%= reserva.id %>" class="btn btn-success">Proceder a la compra</a>
+    <% } %>
+    <a href="/reservas" class="btn btn-outline-secondary">Volver a mis reservas</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

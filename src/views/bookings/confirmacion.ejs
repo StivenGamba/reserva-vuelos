@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<div class="text-center">
+  <h1 class="text-success">✅ ¡Compra confirmada!</h1>
+  <p class="fs-5">Tu codigo de reserva es:</p>
+  <h2 class="mb-4"><span class="badge bg-dark fs-3"><%= compra.codigo %></span></h2>
+
+  <div class="card col-md-6 mx-auto mb-4">
+    <div class="card-body text-start">
+      <p><strong>Total pagado (simulado):</strong> $<%= compra.total.toLocaleString('es-CO') %> COP</p>
+      <p><strong>Tarjeta:</strong> <%= compra.tarjeta %></p>
+      <p><strong>Entrega:</strong> <%= compra.entrega %></p>
+      <p><strong>Fecha:</strong> <%= new Date(compra.fecha).toLocaleString('es-CO') %></p>
+    </div>
+  </div>
+
+  <% if (previewUrl) { %>
+    <p>Se envio un correo de confirmacion (simulado). Puedes verlo aqui:</p>
+    <a href="<%= previewUrl %>" target="_blank" class="btn btn-outline-primary mb-4">Ver correo de confirmacion</a>
+  <% } else { %>
+    <p class="text-muted">No fue posible generar la vista previa del correo simulado.</p>
+  <% } %>
+
+  <div>
+    <a href="/reservas" class="btn btn-primary">Ver mis reservas</a>
+    <a href="/dashboard" class="btn btn-outline-secondary">Volver al inicio</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

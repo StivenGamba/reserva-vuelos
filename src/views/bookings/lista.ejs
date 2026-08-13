@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<h2 class="mb-4">Mis reservas</h2>
+
+<% if (reservas.length === 0) { %>
+  <div class="alert alert-info">Aun no tienes reservas. <a href="/vuelos">Consulta vuelos aqui</a>.</div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Itinerario</th>
+          <th>Pasajeros</th>
+          <th>Estado</th>
+          <th>Fecha de reserva</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% reservas.forEach(r => { %>
+          <tr>
+            <td>
+              <% r.vuelos.forEach(v => { %>
+                <div><%= v ? `${v.aerolinea}: ${v.origen} → ${v.destino} (${v.fecha} ${v.horaSalida})` : 'Vuelo no disponible' %></div>
+              <% }) %>
+            </td>
+            <td><%= r.pasajeros %></td>
+            <td>
+              <span class="badge bg-<%= r.estado === 'Comprada' ? 'success' : (r.estado === 'Cancelada' ? 'secondary' : 'warning') %>">
+                <%= r.estado %>
+              </span>
+            </td>
+            <td><%= new Date(r.fecha).toLocaleString('es-CO') %></td>
+            <td>
+              <a href="/reservas/<%= r.id %>" class="btn btn-sm btn-outline-primary">Ver</a>
+              <% if (r.estado === 'Reservado') { %>
+                <a href="/compra/<%= r.id %>" class="btn btn-sm btn-success">Comprar</a>
+                <form action="/reservas/<%= r.id %>/cancelar" method="POST" class="d-inline" onsubmit="return confirm('¿Cancelar esta reserva?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

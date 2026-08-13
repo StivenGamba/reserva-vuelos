@@ -1,0 +1,120 @@
+<%- include('../partials/header') %>
+
+<!--
+  Seccion adaptada de la plantilla Colorlib (colorlib-booking-19).
+  Estructura y clases CSS originales: .section, .booking-cta, .booking-form,
+  .form-checkbox, .form-group, .form-label, .select-arrow, .submit-btn
+-->
+<div id="booking" class="section">
+  <div class="section-center">
+    <div class="container">
+      <div class="row">
+
+        <!-- Columna izquierda: texto de bienvenida (igual que la plantilla original) -->
+        <div class="col-md-4">
+          <div class="booking-cta">
+            <h1>Consulta tu vuelo</h1>
+            <p>Busca por horario, tarifa o el estado de un vuelo especifico entre las ciudades disponibles.</p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: formulario -->
+        <div class="col-md-7 offset-md-1">
+          <div class="booking-form">
+
+            <!--
+              IMPORTANTE: la accion (action) del formulario cambia segun el tipo
+              de consulta elegido (horarios / tarifas / informacion).
+              Lo resolvemos con un poquito de JavaScript al final del archivo.
+            -->
+            <form id="form-consulta" method="GET">
+
+              <div class="form-group">
+                <div class="form-checkbox">
+                  <label for="tipo-horarios">
+                    <input type="radio" id="tipo-horarios" name="tipo-consulta" value="horarios" checked>
+                    <span></span>Horarios
+                  </label>
+                  <label for="tipo-tarifas">
+                    <input type="radio" id="tipo-tarifas" name="tipo-consulta" value="tarifas">
+                    <span></span>Tarifas
+                  </label>
+                  <label for="tipo-info">
+                    <input type="radio" id="tipo-info" name="tipo-consulta" value="informacion">
+                    <span></span>Informacion de vuelo
+                  </label>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <span class="form-label">Origen</span>
+                    <select class="form-control" name="origen" required>
+                      <option value="">Selecciona ciudad</option>
+                      <% ciudades.forEach(c => { %>
+                        <option value="<%= c %>"><%= c %></option>
+                      <% }) %>
+                    </select>
+                    <span class="select-arrow"></span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <span class="form-label">Destino</span>
+                    <select class="form-control" name="destino" required>
+                      <option value="">Selecciona ciudad</option>
+                      <% ciudades.forEach(c => { %>
+                        <option value="<%= c %>"><%= c %></option>
+                      <% }) %>
+                    </select>
+                    <span class="select-arrow"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <span class="form-label">Fecha (opcional)</span>
+                    <input class="form-control" type="date" name="fecha">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <span class="form-label">Clase de viaje</span>
+                    <select class="form-control" name="categoria">
+                      <option value="">Cualquiera</option>
+                      <option value="Economica">Economica</option>
+                      <option value="Ejecutiva">Ejecutiva</option>
+                      <option value="Primera Clase">Primera Clase</option>
+                    </select>
+                    <span class="select-arrow"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-btn">
+                <button type="submit" class="submit-btn">Buscar vuelos</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Cuando se envia el formulario, calculamos a que ruta va segun el
+  // radio "tipo-consulta" seleccionado (horarios | tarifas | informacion)
+  // y se lo asignamos al action del formulario antes de enviarlo.
+  document.getElementById('form-consulta').addEventListener('submit', function (e) {
+    const tipo = document.querySelector('input[name="tipo-consulta"]:checked').value;
+    this.action = '/vuelos/' + tipo;
+  });
+</script>
+
+<%- include('../partials/footer') %>

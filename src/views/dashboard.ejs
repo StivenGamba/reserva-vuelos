@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<h2 class="mb-4">Hola, <%= user.nombre %> 👋</h2>
+<p class="text-muted">¿Que deseas hacer hoy?</p>
+
+<div class="row g-4 mt-2">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">Consultar vuelos</h5>
+        <p class="card-text">Busca por horario, tarifa o informacion del vuelo.</p>
+        <a href="/vuelos" class="btn btn-primary">Consultar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">Mis reservas</h5>
+        <p class="card-text">Revisa, gestiona o compra tus reservas activas.</p>
+        <a href="/reservas" class="btn btn-primary">Ver reservas</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body text-center">
+        <h5 class="card-title">Mi registro</h5>
+        <p class="card-text">Consulta o edita tus datos personales.</p>
+        <a href="/cuenta" class="btn btn-primary">Ver mi registro</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

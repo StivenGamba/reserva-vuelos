@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= titulo %> | Reserva de Vuelos
+  </title>
+
+<!-- Google Font de la plantilla Colorlib -->
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700" rel="stylesheet">
+
+  <!-- Bootstrap 5 (CDN) - NO usar el bootstrap.min.css de la plantilla, es Bootstrap 3 y es incompatible con el resto del sitio -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos propios de la plantilla Colorlib (colores, formulario, fondo) -->
+  <link type="text/css" rel="stylesheet" href="/css/colorlib-style.css" />
+
+  <!-- Tus estilos propios (van despues, para poder sobreescribir si es necesario) -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/"> Reserva de Vuelos</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <% if (typeof isAuth !=='undefined' && isAuth) { %>
+            <li class="nav-item"><a class="nav-link" href="/dashboard">Mi cuenta</a></li>
+            <li class="nav-item"><a class="nav-link" href="/vuelos">Consultar vuelos</a></li>
+            <li class="nav-item"><a class="nav-link" href="/reservas">Mis reservas</a></li>
+            <li class="nav-item"><a class="nav-link" href="/cuenta">Mi registro</a></li>
+            <li class="nav-item">
+              <form action="/logout" method="POST" class="d-inline">
+                <button class="btn btn-link nav-link" type="submit">Cerrar sesion</button>
+              </form>
+            </li>
+            <% } else { %>
+              <li class="nav-item"><a class="nav-link" href="/login">Iniciar sesion</a></li>
+              <li class="nav-item"><a class="nav-link" href="/registro">Registrarse</a></li>
+              <% } %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
+    <% if (typeof success !=='undefined' && success.length) { %>
+      <div class="alert alert-success">
+        <%= success.join(', ') %></div>
+  <% } %>
+  <% if (typeof error !== ' undefined' && error.length) { %>
+          <div class="alert alert-danger">
+            <%= error.join(', ') %></div>
+  <% } %>
+</div>

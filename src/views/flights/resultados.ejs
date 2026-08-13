@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2><%= titulo %></h2>
+  <a href="/vuelos" class="btn btn-outline-secondary btn-sm">&larr; Nueva busqueda</a>
+</div>
+
+<% if (resultados.length === 0) { %>
+  <div class="alert alert-info">No se encontraron vuelos con los criterios seleccionados.</div>
+<% } else { %>
+  <form action="/reservas" method="POST">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Aerolinea</th>
+            <th>Ruta</th>
+            <th>Fecha</th>
+            <th>Salida</th>
+            <th>Llegada</th>
+            <th>Categoria</th>
+            <th>Directo</th>
+            <th>Asientos</th>
+            <th>Estado</th>
+            <th>Tarifa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% resultados.forEach(v => { %>
+            <tr>
+              <td><input type="radio" name="flightIds" value="<%= v.id %>" required></td>
+              <td><%= v.aerolinea %></td>
+              <td><%= v.origen %> &rarr; <%= v.destino %></td>
+              <td><%= v.fecha %></td>
+              <td><%= v.horaSalida %></td>
+              <td><%= v.horaLlegada %></td>
+              <td><%= v.categoria %></td>
+              <td><%= v.directo ? 'Si' : 'No' %></td>
+              <td><%= v.asientosDisponibles %></td>
+              <td><span class="badge bg-success"><%= v.estado %></span></td>
+              <td>$<%= v.tarifa.toLocaleString('es-CO') %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row g-3 align-items-end mt-3">
+      <div class="col-md-3">
+        <label class="form-label">Numero de pasajeros</label>
+        <input type="number" name="pasajeros" class="form-control" value="1" min="1" max="9" required>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Reservar vuelo seleccionado</button>
+      </div>
+    </div>
+  </form>
+<% } %>
+
+<%- include('../partials/footer') %>

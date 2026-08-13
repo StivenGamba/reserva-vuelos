@@ -1,0 +1,21 @@
+/* src/public/css/style.css
+   Estilos propios del proyecto.
+   Aqui puedes ir sobreescribiendo/ajustando los estilos cuando integres
+   el HTML/CSS de la plantilla de Colorlib (colorlib-booking-19).
+*/
+
+body {
+  background-color: #f8f9fa;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+footer {
+  font-size: 0.85rem;
+}

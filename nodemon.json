@@ -1,0 +1,11 @@
+{
+  "watch": [
+    "src/routes",
+    "src/models",
+    "src/middleware",
+    "src/views",
+    "src/utils",
+    "src/server.js"
+  ],
+  "ext": "js,ejs,json"
+}

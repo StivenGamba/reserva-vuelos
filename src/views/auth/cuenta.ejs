@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="mb-4">Mi registro</h2>
+
+    <form action="/cuenta" method="POST" class="mb-4">
+      <div class="mb-3">
+        <label class="form-label">Nombre completo</label>
+        <input type="text" name="nombre" class="form-control" value="<%= user.nombre %>" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Correo electronico</label>
+        <input type="email" class="form-control" value="<%= user.email %>" disabled>
+        <div class="form-text">El correo no se puede modificar (es tu identificador de acceso).</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Numero de tarjeta de credito (simulado)</label>
+        <input type="text" name="tarjeta" class="form-control" value="<%= user.tarjeta || '' %>" maxlength="16">
+      </div>
+      <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    </form>
+
+    <hr>
+
+    <h5 class="text-danger">Zona peligrosa</h5>
+    <form action="/cuenta/eliminar" method="POST" onsubmit="return confirm('¿Seguro que deseas cancelar tu registro? Esta accion no se puede deshacer.');">
+      <button type="submit" class="btn btn-outline-danger">Cancelar mi registro</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

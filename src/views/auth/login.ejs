@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <h2 class="mb-4">Iniciar sesion</h2>
+
+    <% if (typeof timeout !== 'undefined' && timeout) { %>
+      <div class="alert alert-warning">Tu sesion se cerro por inactividad (15 min).</div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Correo electronico</label>
+        <input type="email" name="email" class="form-control" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+    </form>
+    <p class="mt-3 text-center">
+      ¿No tienes cuenta? <a href="/registro">Registrate aqui</a>
+    </p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
